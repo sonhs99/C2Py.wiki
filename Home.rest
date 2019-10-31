@@ -29,47 +29,53 @@ Whitespace ::= <space> | <tab> | <newline> | Comment
 2 문법입니다.
 
 
-<program> ::= "mainprog" id ";" <declarations> <subprogram_declarations> <compound_statement>
+<program> ::= “mainprog” id “;” <compound_statement> | “mainprog” id “;” <declarations> <compound_statement> | “mainprog” id “;” <subprogram_declarations> <compound_statement> | “mainprog” id “;” <declarations> <subprogram_declarations> <compound_statement>
 
-<declarations> ::= <type> <identifier_list> ";" <declarations> | epsilon
+<declarations> ::= <type> <identifier_list> ";" | <type> <identifier_list> ";" <declarations>
 
 <identifier_list> ::= id | id "," <identifier_list> <type> = <standard_type> | <standard_type> "[" num "]"
 
 <standard_type> ::= "int" | "float“
 
-<subprogram_declarations> ::= <subprogram_declaration> <subprogram_declarations> | epsilon 
+<subprogram_declarations> ::= <subprogram_declaration> | <subprogram_declaration> <subprogram_declarations>
 
-<subprogram_declaration> ::= <subprogram_head> <declarations> <compound_statement>
+<subprogram_declaration> ::= <subprogram_head> <compound_statement> | <subprogram_head> <declarations> <compound_statement>
 
-<subprogram_head> ::= "function" id <arguments> ":" <standard_type> ";" | "procedure" id <arguments> ";“
+<subprogram_head> ::= "function" id <arguments> ":" <standard_type> ";" | "procedure" id
+<arguments> ";“
 
-<arguments> ::= "(" <parameter_list> ")" | epsilon
+<arguments> ::= "(" <parameter_list> ")" | “(” “)”
 
-<parameter_list> ::= <identifier_list> ":" <type> | <identifier_list> ":" <type> ";" <parameter_list>
+<parameter_list> ::= <identifier_list> ":" <type> | <identifier_list> ":" <type> ";"
+<parameter_list>
 
 <compound_statement> ::= "begin" <statement_list> "end"
 
 <statement_list> ::= <statement> | <statement> ";" <statement_list>
 
-<statement> ::= <variable> "=" <expression> | <print_statement> | <procedure_statement> | <compound_statement> | <if_statement> | <while_statement>| <for_statement> | "return" <expression> | "nop“
+<statement> ::= <variable> "=" <expression> | <print_statement> |
+<procedure_statement> | <compound_statement> | <if_statement> | <while_statement>|
+<for_statement> | "return" <expression> | "nop“
 
-<if_statement> ::= “if” <expression> “:” <statement> (“elif” <expression> “:” <statement>)* [“else” “:” <expression>]
+<if_statement> ::= “if” <expression> “:” <statement> (“elif” <expression> “:” <statement>)*
+[“else” “:” <expression>]
 
-<while_statement> ::= “while” <expression> “:” <statement> [“else” “:” <statement>] 
+<while_statement> ::= “while” <expression> “:” <statement> [“else” “:” <statement>]
 
-<for_statement> ::= “for” <expression> “in” <expression> “:” <statement> [“else” “:” <statement>]
+<for_statement> ::= “for” <expression> “in” <expression> “:” <statement> [“else” “:”
+<statement>]
 
 <print_statement> ::= "print" | "print" "(" <expression> ")"
 
 <variable> ::= id | id "[" <expression> "]"
 
-<procedure_statement> ::= id "(" <actual_parameter_expression> ")"
+<procedure_statement> ::= id "(" <actual_parameter_expression> ")" | id "(" ")"
 
-<actual_parameter_expression> ::= epsilon | <expression_list>
+<actual_parameter_expression> ::= <expression_list>
 
 <expression_list> ::= <expression> | expression "," <expression_list>
 
-<expression> ::= <simple_expression> | <simple_expression> <relop> <simple_expression> 
+<expression> ::= <simple_expression> | <simple_expression> <relop> <simple_expression>
 
 <simple_expression> ::= <term> | <term> <addop> <simple_expression>
 
@@ -91,5 +97,6 @@ Whitespace ::= <space> | <tab> | <newline> | Comment
 
 <addop> ::= "+" | "-"
 
-<multop> ::= "*" | "/"
+<multop> ::= "*" | "/“
+
 
