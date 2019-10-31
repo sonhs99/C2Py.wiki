@@ -29,74 +29,114 @@ Whitespace ::= <space> | <tab> | <newline> | Comment
 2 문법입니다.
 
 
-<program> ::= “mainprog” id “;” <compound_statement> | “mainprog” id “;” <declarations> <compound_statement> | “mainprog” id “;” <subprogram_declarations> <compound_statement> | “mainprog” id “;” <declarations> <subprogram_declarations> <compound_statement>
+문법 1차 수정
+program
+	:MAINPROG IDENT SEMICOLON declarations subprograms block
 
-<declarations> ::= <type> <identifier_list> ";" | <type> <identifier_list> ";" <declarations>
+declarations
+	:type identifier_list SEMICOLON declarations
+	| 
 
-<identifier_list> ::= id | id "," <identifier_list> <type> = <standard_type> | <standard_type> "[" num "]"
+identifier_list
+	:IDENT
+	| IDENT COMMA identifier_list
 
-<standard_type> ::= "int" | "float“
+type
+	: standard_type
+	| standard_type LBRACKET NUMBER RBRACKET
 
-<subprogram_declarations> ::= <subprogram_declaration> | <subprogram_declaration> <subprogram_declarations>
+standard_type
+	:INT
+	| FLOAT
 
-<subprogram_declaration> ::= <subprogram_head> <compound_statement> | <subprogram_head> <declarations> <compound_statement>
+subprograms
+	:subprogram subprograms
+	| 
 
-<subprogram_head> ::= "function" id <arguments> ":" <standard_type> ";" | "procedure" id
-<arguments> ";“
+subprogram
+	:subprogram_head declarations block
 
-<arguments> ::= "(" <parameter_list> ")" | “(” “)”
+subprogram_head
+	:FUNCTION IDENT args COLON standard_type
+	|FUNCTION IDENT args SEMICOLON
 
-<parameter_list> ::= <identifier_list> ":" <type> | <identifier_list> ":" <type> ";"
-<parameter_list>
+args
+	:LPAREN params RPAREN
+	| 
 
-<compound_statement> ::= "begin" <statement_list> "end"
+params
+	:identifier_list COLON type
+	| identifier_list COLON type SEMICOLON params
 
-<statement_list> ::= <statement> | <statement> ";" <statement_list>
+block
+	:BEG stmts END
 
-<statement> ::= <variable> "=" <expression> | <print_statement> |
-<procedure_statement> | <compound_statement> | <if_statement> | <while_statement>|
-<for_statement> | "return" <expression> | "nop“
+	stmts
+	:stmt stmts
+| 
 
-<if_statement> ::= “if” <expression> “:” <statement> (“elif” <expression> “:” <statement>)*
-[“else” “:” <expression>]
+stmt
+	:variable ASS expr SEMICOLON
+	| procedure SEMICOLON
+	| block
+	| if
+	| while
+	| for
+	| RETURN expr SEMICOLON
+	| NOP SEMICOLON
 
-<while_statement> ::= “while” <expression> “:” <statement> [“else” “:” <statement>]
+if
+	: IF expr COLON stmt elif else
 
-<for_statement> ::= “for” <expression> “in” <expression> “:” <statement> [“else” “:”
-<statement>]
+elif
+	:ELIF expr COLON stmt elif
+	|
 
-<print_statement> ::= "print" | "print" "(" <expression> ")"
+else
+	:ELSE COLON stmt
+	| 
 
-<variable> ::= id | id "[" <expression> "]"
+while
+	: WHILE expr COLON stmt else 
 
-<procedure_statement> ::= id "(" <actual_parameter_expression> ")" | id "(" ")"
+for
+	:FOR expr IN expr COLON stmt else
 
-<actual_parameter_expression> ::= <expression_list>
+variable
+	:IDENT
+	| IDENT LBRACKET expr RBRACKET
 
-<expression_list> ::= <expression> | expression "," <expression_list>
+procedure
+	:IDENT LPAREN expr_list RPAREN
 
-<expression> ::= <simple_expression> | <simple_expression> <relop> <simple_expression>
+expr_list
+	:exprs
+	| 
 
-<simple_expression> ::= <term> | <term> <addop> <simple_expression>
+exprs
+	:expr
+	| expr COMMA exprs
 
+expr
+	:term
+	| expr GREATER	expr
+	| expr EQUGRE	expr
+	| expr LESS		expr
+	| expr EQULESS	expr
+	| expr EQUAL		expr
+	| expr NOTEQU	expr
+	| expr ADD		expr
+	| expr SUB		expr
+	| expr MUL		expr
+	| expr DIV		expr
+	| expr IN		expr
+	| ADD expr %prec UPLUS
+	| SUB expr %prec UMINUS
+	| NOT expr
 
-/* NOTE THE ABOVE GRAMMAR HAS BEEN CHANGED */
-
-
-<term> ::= <factor> | <factor> <multop> <term>
-
-<factor> :: = Integer | Float | <variable> | <procedure_statement> | "!" <factor> | <sign> <factor>
-
-
-/* NOTE THE ABOVE GRAMMAR HAS BEEN CHANGED */
-
-
-<sign> ::= "+" | "-"
-
-<relop> ::= ">" | ">=" | "<" | "<=" | "==" | "!=" | “in”
-
-<addop> ::= "+" | "-"
-
-<multop> ::= "*" | "/“
-
+term
+	:NUMBER
+	| variable
+	| procedure
+	| LPAREN expr RPAREN
 
