@@ -84,12 +84,15 @@ block
 	| λ
 
 stmt
-	:variable ASS expr SEMICOLON
-	| procedure SEMICOLON
-	| block
+	: block
 	| if
 	| while
 	| for
+	| stmt_semi SEMICOLON
+
+stmt_semi
+	:  variable ASS expr SEMICOLON
+	| procedure SEMICOLON
 	| RETURN expr SEMICOLON
 	| NOP SEMICOLON
 
