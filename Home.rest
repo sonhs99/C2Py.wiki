@@ -3,6 +3,8 @@
 
 1 랙스입니다.
 
+
+
 Token ::= ID | int | float | Keyword | Operator | Delimiter
 
 ID ::= Letter (Letter | Digit)*
@@ -29,13 +31,19 @@ Whitespace ::= <space> | <tab> | <newline> | Comment
 2 문법입니다.
 
 
+
+
 문법 1차 수정
+
+
+
+
 program
 	:MAINPROG IDENT SEMICOLON declarations subprograms block
 
 declarations
 	:type identifier_list SEMICOLON declarations
-	| 
+	| λ
 
 identifier_list
 	:IDENT
@@ -51,7 +59,7 @@ standard_type
 
 subprograms
 	:subprogram subprograms
-	| 
+	| λ
 
 subprogram
 	:subprogram_head declarations block
@@ -62,7 +70,7 @@ subprogram_head
 
 args
 	:LPAREN params RPAREN
-	| 
+	| λ
 
 params
 	:identifier_list COLON type
@@ -73,7 +81,7 @@ block
 
 	stmts
 	:stmt stmts
-| 
+	| λ
 
 stmt
 	:variable ASS expr SEMICOLON
@@ -90,11 +98,11 @@ if
 
 elif
 	:ELIF expr COLON stmt elif
-	|
+	| λ
 
 else
 	:ELSE COLON stmt
-	| 
+	| λ
 
 while
 	: WHILE expr COLON stmt else 
@@ -111,7 +119,7 @@ procedure
 
 expr_list
 	:exprs
-	| 
+	| λ
 
 exprs
 	:expr
