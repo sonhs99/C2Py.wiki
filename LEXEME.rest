@@ -1,19 +1,46 @@
-Token ::= ID | int | float | Keyword | Operator | Delimiter
+"mainprog"	return MAINPROG;
+"function"	return FUNCTION;
+"procedure"	return PROCEDURE;
+"begin"		return BEG;
+"end"		return END;
+"if"		return IF;
+"elif"		return ELIF;
+"else"		return ELSE;
+"nop"		return NOP;
+"for"		return FOR;
+"while"		return WHILE;
+"return"	return RETURN;
+"in"		return IN;
+"int"		return INT;
+"float"		return FLOAT;
 
-ID ::= Letter (Letter | Digit)*
+"+"		return ADD;
+"-"		return SUB;
+"*"		return MUL;
+"/"		return DIV;
+"=" 	return ASS;
+"!"		return NOT;
 
-Letter ::= a | ... | z | A | ... | Z
+==		return EQUAL;
+!=		return NOTEQU;
+"<"		return GREATER;
+"<="	return EQUGRE;
+">"		return LESS;
+">="	return EQULESS;
 
-Digit ::= 0 | ... | 9
+","		return COMMA;
+":"		return COLON;
+";" 	return SEMICOLON;
+"("		return LPAREN;
+")"		return RPAREN;
+"[" 	return LBRACKET;
+"]" 	return RBRACKET;
 
-Integer ::= Digit+
+[A-Za-z][A-Za-z0-9]*		
 
-Float ::= *** You need to define this ***
+(0|[1-9][0-9]*)("."[0-9]+[1-9])?	
 
-Keyword ::= mainprog | function | procedure | begin | end | if | then | else | nop | while | return | print | in
+"//".*(\n|^) 
 
-Operator ::= + | - | * | / | < | <= | >= | > | == | != | !
-
-Delimiter ::= ; | . | , | = | ( | ) | [ | ] | :
-
-Whitespace ::= <space> | <tab> | <newline> | Comment
+[ \t]+
+.		
