@@ -21,7 +21,7 @@
 # 1. 변수
 변수의 타입은 정수형, 실수형, 배열로 나뉜다. 변수 선언 형식은 다음과 같다.
 
-* <type\> <indentifier\> [ = <expr\> ]
+> <type\> <indentifier\> [ = <expr\> ]
 
 정수형과 실수형은 각각 int와 float으로 선언한다.
 
@@ -39,4 +39,59 @@
 
 * 예) int a = 5, b : a(int), b(int)
 * 예) float[4] arr, arr2 : arr(float[]), arr2(float[2])
+
+# 2. 식, 연산자 우선순위
+식은 연산자와 식별자, 수로 이루어진 문자열이다. 연산자 우선순위에 관한 것은 어휘 분석 문서를 참조한다.
+
+# 3. 조건문
+조건문은 if-elif-else문으로 구성된다. 조건문의 구조는 다음과 같다.
+
+> if <cond\> : <block\> [elif <cond\> : <block\>]\* [else : <block\>]
+
+예시는 다음과 같다.
+
+    if a == 5 : return 1;
+    elif a == 6 : return 2;
+    else : return 0;
+
+<cond\>에는 평가 가능한 식이 올 수 있다.
+
+# 4. 반복문
+반복문은 while 반복문과 for 반복문이 있다.
+## 4-1. while 반복문
+가장 기본적인 반복문으로 while 반복문의 구조는 다음과 같다.
+
+> while <cond\> : <block\> [else : <block\>]
+
+예시는 다음과 같다.
+
+    while a != 5 : a = a+1;
+    else : print(a);
+
+<cond\>에는 평가 가능한 식이 올 수 있다.
+
+## 4-2. for 반복문
+반복 가능한 객체를 순회할 때 사용하는 반복문이다. for 반복문의 구조는 다음과 같다.
+
+> for <expr\> in <expr\> : <block\> [else : <block\>]
+
+예시는 다음과 같다.
+
+    for a in arr : b = b + a;
+    else : print(b);
+
+첫 번째 식에서는 for에서 쓸 변수를, 두번째 식에서는 순회할 객체를 넣는다.
+
+# 5. 블록, 함수
+블록은 다음과 같으며, 블록을 사용하는 식이 존재할 경우 블록 안의 식은 사용하는 바깥쪽 식에 종속된다.
+블록의 구조는 다음과 같다.
+
+> begin <decls\> <stmts\> end
+
+즉, 선언이 다른 문장 앞에 존재한다. 예시는 다음과 같다.
+
+    begin
+         int a;
+         func(a);
+    end
 
