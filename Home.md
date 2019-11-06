@@ -92,6 +92,7 @@ else문은 모든 객체를 도중 중단 없이 순회했을 때 실행된다.
 break 문과 continue 문의 구조는 다음과 같다.
 
 > break
+
 > continue
 
 break 문은 가장 바깥쪽 반복문을 빠저나오는 역할을 하고, continue 문은 다음 반복으로 넘어가는 역할을 한다.
