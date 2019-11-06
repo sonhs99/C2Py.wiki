@@ -98,11 +98,11 @@
 
 함수의 구조는 다음과 같다.
 
-> function <identifier\> [ (<type\> : <ident_list\> ;)* ] : <type\> <block\>
+> function <identifier\> [ (<ident_list\> : <type\> ;)* ] : <type\> <block\>
 
 예시는 다음과 같다.
 
-    function func (int : a, b;) : int 
+    function func (a, b : int;) : int 
     begin
          int c = 0;
          c = a + b;
