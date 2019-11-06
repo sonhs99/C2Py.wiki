@@ -111,7 +111,7 @@ return 문은 함수의 값을 반환하기 위한 문장으로 구조는 다음
 
 > return [<expr\>]
 
-# 6. 전체적인 코드 구조
+# 결론 : 전체적인 코드 구조
 전체적인 코드의 구조는 다음과 같다.
 
 > mainprog <identifier\> ; [<decls\>] <defuncs\>
