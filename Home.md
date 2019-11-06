@@ -83,8 +83,7 @@
 첫 번째 식에서는 for에서 쓸 변수를, 두번째 식에서는 순회할 객체를 넣는다.
 
 # 5. 블록, 함수
-블록은 다음과 같으며, 블록을 사용하는 식이 존재할 경우 블록 안의 식은 사용하는 바깥쪽 식에 종속된다.
-블록의 구조는 다음과 같다.
+블록의 구조는 다음과 같으며, 블록을 사용하는 식이 존재할 경우 블록 안의 식은 사용하는 바깥쪽 식에 종속된다.
 
 > begin <decls\> <stmts\> end
 
@@ -93,5 +92,44 @@
     begin
          int a;
          func(a);
+    end
+
+함수의 구조는 다음과 같다.
+
+> function <identifier\> [ (<type\> : <ident_list\> ;)* ] : <type\> <block\>
+
+예시는 다음과 같다.
+
+    function func (int : a, b;) : int 
+    begin
+         int c = 0;
+         c = a + b;
+         return c;
+    end
+
+return 문은 함수의 값을 반환하기 위한 문장으로 구조는 다음과 같다.
+
+> return [<expr\>]
+
+# 6. 전체적인 코드 구조
+전체적인 코드의 구조는 다음과 같다.
+
+> mainprog <identifier\> ; [<decls\>] <defuncs\>
+
+mainprog는 코드에서 가장 먼저 실행될 함수를 지정한다. (Entry Point)
+
+<decls\>는 전역에서 선언된 변수들을 가리킨다.
+
+<defuncs>는 함수를 정의하는 부분으로, mainprog 때문에 하나 이상의 함수가 정의되야 한다.
+
+예시는 다음과 같다.
+
+    mainprog main;
+    int a;
+    function func : int
+    begin
+         float c = 5;
+         a = c / 5;
+         return a;
     end
 
