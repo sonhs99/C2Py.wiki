@@ -77,7 +77,7 @@ else 문은 while문을 break문으로 빠저나가지 않고 정상적으로 �
 ## 4-2. for 반복문
 반복 가능한 객체를 순회할 때 사용하는 반복문이다. for 반복문의 구조는 다음과 같다.
 
-> for <expr\> in <expr\> : <stmt\> [else : <block\>]
+> for <expr\> in <expr\> : <stmt\> [else : <stmt\>]
 
 예시는 다음과 같다.
 
