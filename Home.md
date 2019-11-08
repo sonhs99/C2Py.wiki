@@ -152,7 +152,7 @@ mainprog는 코드에서 가장 먼저 실행될 함수를 지정한다. (Entry 
 
     mainprog main;
     int a;
-    function func : int
+    function main: int
     begin
          float c = 5;
          a = c / 5;
