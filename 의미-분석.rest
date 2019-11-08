@@ -1,0 +1,98 @@
+# 의미
+본 문서에서는 언어의 의미적 문법을 서술한다.
+
+	1. Scpoe 정의. 때려쳐. Static scope
+	2. Tems, definition, symbol 때려쳐.
+	3. Program structure
+		a. Function form 동일.
+		b. Preprocessor : 진입함수 정의.
+		c. Global scope에서 함수, 변수 정의
+		d. 함수 내부에서 개별 스코프 정의
+		e. 함수 내부 스코프에서 변수 선언 가능
+		f. 함수의 리턴값은 하나만 가능.
+	4. 프로그램 진입. => 전처리에서 정의된 진입함수를 찾아서 시작.
+	5. 진입함수의 블록이 끝나면 종료.
+	6. Character sets
+		a. Identifier : [A-Za-z][A-Za-z0-9]*
+		b. Int : 0|[1-9][0-9]*
+		c. Float :( 0|[1-9][0-9]*)("."[0-9]+[1-9])
+	7. Numerical Limit
+		a. INT_MAX == 2147483647
+		b. INT_MIN == -2147483648
+		c. FLOAT : IEEE754
+	8. Language
+		a. Scopes of identifiers
+			i. Identifier
+				1) Function
+				2) Variable
+		b. Lifetime 
+			i. Static
+			ii. Stack auto
+		c. Type
+			i. Int
+				1) Support operator
+					a) 산술 +, -, *, /
+					b) 부호 +, - ( -0 == 0)
+					c) 관계 <, >, <=, >= , ==, !=
+					d) 논리 !
+					e) 대입 =
+			ii. Float
+				1) Support operator
+					a) 산술 +, -, *, /
+					b) 부호 +, - ( -0 == 0)
+					c) 관계 <, >, <=, >= , ==, !=
+					d) 논리 !
+					e) 대입 =
+			iii. Array(derived type)
+				1) Support operator
+					a) [ ]
+					b) In 관악 마운틴 노루 점핑!!
+				2) Contiguously allocated
+				3) size
+				4) Array of T(element type : int, float)
+			iv. Function
+				1) Return type
+				2) Parameter의 number, type
+				3) Function returning T
+		d. Conversions
+			i. Real floating from integer
+				1) Form : int.0
+		e. Lvalue(assign)
+			i. Variable( same type )
+			ii. Array( same type, same size )
+		f. Expression
+			i. Int, float 연산
+			ii. Array subscripting
+				1) E1[E2]
+				2) E2 : expression의 결과가 들어간다.
+				3) E2 : 0 ~ (배열의 크기 - 1)
+			iii. Function call
+				1) Parameter type : int, float, array, undefined
+				2) Return type : int, float, undefined
+			iv. Comma
+		g. initialization
+			i. Standard type : "=" <expr>
+			ii. Array : NON
+		h. Statements and blocks
+			i. 블록 안에서만 statm 실행 가능
+		i. Selection statements
+			i. <expr> == 0 ? stmt 실행 : elif or else 실행
+			ii. Else는 가까운 if를 따라간다.
+		j. Iteration statements
+			i. While
+				1) <expr> == 0 ? Else 실행 : stmt 실행
+			ii. For
+				1) 띠요오오오옹???(노루점핑) 끼요오오오오오옷!!!!!
+		k. Continue
+			i. Loop-body 안에서 이몸 등장!!
+			ii. Jump to loop-continuation portion 다음거
+		l. Break
+			i. Loop-body 안에서 이몸 등장!!
+			ii. Terminates execution of iteration
+		m. Return
+			i. Return type이 없으면 나타나지 않는다.
+			ii. Return이 여러 개 있을 수 있다.
+			iii. Expr의 연산 결과는 return type과 같아야 한다.
+			iv. 함수의 종료, stack 정리, scope 삭제, auto 변수 제거
+		n. Function definition
+			i. Each parameter has automatic storage duration
