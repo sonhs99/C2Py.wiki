@@ -48,7 +48,7 @@
 # 3. 조건문
 조건문은 if-elif-else문으로 구성된다. 조건문의 구조는 다음과 같다.
 
-> if <cond\> : <stmt\> [elif <cond\> : <stmt\>]\* [else : <block\>]
+> if <cond\> : <stmt\> [elif <cond\> : <stmt\>]\* [else : <stmt\>]
 
 예시는 다음과 같다.
 
@@ -63,7 +63,7 @@
 ## 4-1. while 반복문
 가장 기본적인 반복문으로 while 반복문의 구조는 다음과 같다.
 
-> while <cond\> : <stmt\> [else : <block\>]
+> while <cond\> : <stmt\> [else : <stmt\>]
 
 예시는 다음과 같다.
 
