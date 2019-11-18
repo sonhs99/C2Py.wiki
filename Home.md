@@ -115,7 +115,7 @@ break 문을 사용하여 반복문을 빠저나왔을 때, 반복문에 연결�
 
 함수의 구조는 다음과 같다.
 
-> function <identifier\> [ (<ident_list\> : <type\> ;)* ] : <type\> <block\>
+> function <identifier\> [ (<ident\> : <type\>)* ] : <type\> <block\>
 
 예시는 다음과 같다.
 
